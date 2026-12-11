@@ -148,6 +148,17 @@ p { margin: 0 0 1em; }
   padding: .85em 1.6em;
   font-size: 14px;
 }
+/* Kleiner Dateityp-Hinweis im Button, z. B. „PDF“ */
+.btn__hint {
+  display: inline-block;
+  margin-left: .4em;
+  padding: 1px 5px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border: 1px solid currentColor;
+  vertical-align: 1px;
+  opacity: .9;
+}
 
 .badge {
   display: inline-block;
@@ -172,6 +183,7 @@ p { margin: 0 0 1em; }
   margin-bottom: 1rem;
 }
 .kicker--light { color: rgba(255, 255, 255, .8); }
+.kicker--lg { font-size: 14px; letter-spacing: 2.2px; }
 
 /* ==========================
    Topbar (Apitec-Stil: schwarz, dezent)
@@ -412,8 +424,8 @@ p { margin: 0 0 1em; }
 }
 
 .hero__title {
-  font-size: clamp(2.2rem, 6vw, 4.4rem);
-  line-height: 1.05;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  line-height: 1.08;
   margin-bottom: 1.5rem;
   font-weight: 300;
   color: #fff;
@@ -433,6 +445,17 @@ p { margin: 0 0 1em; }
 .hero__title .ital {
   color: rgba(255, 255, 255, .92);
   font-weight: 300;
+}
+
+/* Claim „3 Heizsysteme, ein Ansprechpartner.“ — bewusst grösser als der Lead */
+.hero__claim {
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  line-height: 1.25;
+  font-weight: 400;
+  color: #fff;
+  margin: 0 0 .6rem;
+  max-width: 36rem;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, .4);
 }
 
 .hero__lead {
@@ -587,7 +610,7 @@ p { margin: 0 0 1em; }
   background: var(--cd-grey-sect);
   padding: 12px;
 }
-.card--featured .card__media { background: rgba(255, 255, 255, .55); }
+/* Featured-Karte: gleicher grauer Bildgrund, damit weisse Geräte (MARU Harmony) sichtbar bleiben */
 .card__media img {
   max-height: 100%;
   width: auto;
@@ -643,6 +666,31 @@ p { margin: 0 0 1em; }
   width: 8px; height: 8px;
   border: 1.5px solid var(--cd-green);
 }
+/* Download-Link (z. B. Prospekt-PDF) — in Karten und Subhero */
+.doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  align-self: flex-start;
+  margin: 0 0 1.25rem;
+  font-size: 14px;
+  color: var(--cd-grey-dk);
+}
+.doc-link__badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border: 1px solid var(--cd-grey-soft);
+  color: var(--cd-grey);
+  background: #fff;
+}
+.doc-link:hover { color: var(--cd-red); }
+.doc-link:hover .doc-link__badge { border-color: var(--cd-red); color: var(--cd-red); }
+
+/* Weisse Freisteller (z. B. MARU Comfort Harmony) vom hellen Grund absetzen */
+.img--shadow { filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .13)); }
+
 .card__link {
   margin-top: auto;
   font-size: 13px;
@@ -1128,7 +1176,8 @@ p { margin: 0 0 1em; }
 }
 
 @media (max-width: 540px) {
-  .hero__title { font-size: 2rem; }
+  .hero__title { font-size: 1.75rem; }
+  .hero__cta .btn { white-space: normal; flex-basis: 100%; }
   .header__cta .phone { display: none; }
   .card__media { height: 140px; }
 }
@@ -1227,6 +1276,7 @@ p { margin: 0 0 1em; }
   color: var(--cd-grey-md); margin-bottom: .35rem;
 }
 .facts dd { margin: 0; font-size: 15px; color: var(--cd-grey-dk); font-weight: 500; }
+.facts dd small { display: block; margin-top: .2rem; font-size: 12px; font-weight: 400; color: var(--cd-grey-md); }
 
 /* Section background variant + Doppel-Spalten-Intro */
 .section--alt {
