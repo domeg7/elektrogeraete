@@ -21,3 +21,22 @@ Redirect 301 /wp-content/uploads/2023/09/PRO-Elektroheizungen.pdf https://die-el
 # Alte Yoast-Sitemap auf die neue statische Sitemap
 Redirect 301 /sitemap_index.xml https://die-elektroheizungen.ch/sitemap.xml
 Redirect 301 /page-sitemap.xml https://die-elektroheizungen.ch/sitemap.xml
+
+# ---------------------------------------------------------------
+# Caching — Änderungen sind sofort sichtbar, ohne Cache leeren
+# HTML wird bei jedem Aufruf neu geprüft (no-cache = revalidieren).
+# CSS/JS tragen ?v=JJJJMMTT im Link → dürfen lange gecacht werden.
+# Bei jeder Änderung an css/style.css oder js/main.js die Nummer
+# in allen HTML-Seiten erhöhen (z. B. ?v=20261211 → ?v=20261212).
+# ---------------------------------------------------------------
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpe?g|gif|svg|webp|pdf)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
